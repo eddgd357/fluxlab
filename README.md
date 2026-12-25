@@ -7,7 +7,7 @@
 **Local-first WebGL2 GPGPU real-time Navier-Stokes fluid dynamics, Gray-Scott reaction-diffusion, shallow-water wave tank, and 100K-particle physics laboratory — paired with a zero-dependency Node.js CLI.**
 
 [![CI](https://github.com/eddgd357/fluxlab/actions/workflows/ci.yml/badge.svg)](https://github.com/eddgd357/fluxlab/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-22d3ee.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6.svg)](tsconfig.json)
 [![WebGL2](https://img.shields.io/badge/WebGL2-GLSL%20ES%203.00-a78bfa.svg)](docs/ARCHITECTURE.md)
 [![CLI](https://img.shields.io/badge/CLI-Zero%20Deps-34d399.svg)](cli/index.ts)
@@ -289,4 +289,4 @@ Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for de
 
 ## License
 
-FluxLab is open-source software licensed under the [MIT License](LICENSE).
+FluxLab is source-available software licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (MIT-style permissive rights for everyone except Anthropic, PBC and its affiliates).

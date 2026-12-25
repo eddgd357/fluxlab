@@ -2,7 +2,7 @@
   "name": "fluxlab",
   "version": "1.0.0",
   "description": "Local-first GPU real-time Navier-Stokes fluid dynamics, Gray-Scott reaction-diffusion, shallow-water wave tank, and 100K-particle physics laboratory.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "keywords": [
     "fluid-simulation",
     "navier-stokes",
