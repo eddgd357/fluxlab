@@ -24,7 +24,7 @@ If you discover a security vulnerability (for example, malformed `.fluxlab.json`
 
 Instead, report it privately via GitHub's Private Vulnerability Reporting feature:
 
-1. Navigate to `https://github.com/<owner>/fluxlab/security/advisories/new`.
+1. Navigate to `https://github.com/eddgd357/fluxlab/security/advisories/new`.
 2. Provide a concise description of the issue, affected version, reproduction steps, and potential impact.
 3. Include a minimal `.fluxlab.json` file or CLI command if applicable.
 

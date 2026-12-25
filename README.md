@@ -6,7 +6,7 @@
 
 **Local-first WebGL2 GPGPU real-time Navier-Stokes fluid dynamics, Gray-Scott reaction-diffusion, shallow-water wave tank, and 100K-particle physics laboratory — paired with a zero-dependency Node.js CLI.**
 
-[![CI](https://github.com/<owner>/fluxlab/actions/workflows/ci.yml/badge.svg)](https://github.com/<owner>/fluxlab/actions/workflows/ci.yml)
+[![CI](https://github.com/eddgd357/fluxlab/actions/workflows/ci.yml/badge.svg)](https://github.com/eddgd357/fluxlab/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22d3ee.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6.svg)](tsconfig.json)
 [![WebGL2](https://img.shields.io/badge/WebGL2-GLSL%20ES%203.00-a78bfa.svg)](docs/ARCHITECTURE.md)
@@ -78,7 +78,7 @@ For mathematical derivations, `RGBA16F`/`RGBA8` packing details, and headless CP
 ### Install & Launch Studio
 
 ```bash
-git clone https://github.com/<owner>/fluxlab.git
+git clone https://github.com/eddgd357/fluxlab.git
 cd fluxlab
 pnpm install
 pnpm dev

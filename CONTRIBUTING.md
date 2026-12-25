@@ -13,7 +13,7 @@ Thank you for your interest in contributing to **FluxLab**! Whether you are refi
 ### Local Installation
 
 ```bash
-git clone https://github.com/<owner>/fluxlab.git
+git clone https://github.com/eddgd357/fluxlab.git
 cd fluxlab
 pnpm install
 ```
@@ -58,7 +58,7 @@ We follow [Conventional Commits](https://www.conventionalcommits.org/):
 
 ## Pull Request Checklist
 
-Before opening a pull request against `https://github.com/<owner>/fluxlab`:
+Before opening a pull request against `https://github.com/eddgd357/fluxlab`:
 
 1. Create a focused feature or fix branch from `main`.
 2. Run the full local verification pipeline:
