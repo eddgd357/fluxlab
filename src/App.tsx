@@ -50,6 +50,7 @@ export function App() {
   // Global keyboard shortcuts
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.isComposing || event.keyCode === 229) return;
       if (isEditableTarget(event.target)) return;
 
       const store = useFluxStore.getState();
@@ -143,14 +144,19 @@ export function App() {
         onClear={handleClear}
       />
 
-      <main className="flex-1 min-h-0 flex overflow-hidden">
-        <SimulationCanvas onEngineReady={handleEngineReady} />
+      <div className="flex-1 min-h-0 flex overflow-hidden">
+        <main
+          aria-label="Simulation viewport"
+          className="flex-1 min-w-0 h-full flex overflow-hidden"
+        >
+          <SimulationCanvas onEngineReady={handleEngineReady} />
+        </main>
         <ControlsSidebar
           onBurst={handleBurst}
           onReset={handleReset}
           onClear={handleClear}
         />
-      </main>
+      </div>
 
       <PresetModal />
       <ExportModal canvas={canvas} />

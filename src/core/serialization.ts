@@ -13,109 +13,21 @@ const BASE64URL_LOOKUP: Int16Array = (() => {
   return table;
 })();
 
+const utf8Encoder = new TextEncoder();
+const utf8Decoder = new TextDecoder('utf-8', { fatal: true });
+
 /**
- * Pure ES2022 UTF-8 string encoder with zero DOM or Node dependencies.
+ * Standard UTF-8 string encoder via TextEncoder.
  */
 function encodeUtf8(input: string): Uint8Array {
-  const bytes: number[] = [];
-  for (let i = 0; i < input.length; i++) {
-    const cp = input.codePointAt(i);
-    if (cp === undefined) {
-      continue;
-    }
-    if (cp > 0xffff) {
-      i++; // Skip trailing surrogate
-    }
-    if (cp <= 0x7f) {
-      bytes.push(cp);
-    } else if (cp <= 0x7ff) {
-      bytes.push(0xc0 | (cp >> 6), 0x80 | (cp & 0x3f));
-    } else if (cp <= 0xffff) {
-      bytes.push(
-        0xe0 | (cp >> 12),
-        0x80 | ((cp >> 6) & 0x3f),
-        0x80 | (cp & 0x3f)
-      );
-    } else {
-      bytes.push(
-        0xf0 | (cp >> 18),
-        0x80 | ((cp >> 12) & 0x3f),
-        0x80 | ((cp >> 6) & 0x3f),
-        0x80 | (cp & 0x3f)
-      );
-    }
-  }
-  return new Uint8Array(bytes);
+  return utf8Encoder.encode(input);
 }
 
 /**
- * Pure ES2022 UTF-8 decoder with strict sequence validation.
+ * Strict UTF-8 byte decoder via TextDecoder.
  */
 function decodeUtf8(bytes: Uint8Array): string {
-  const parts: string[] = [];
-  let i = 0;
-  const len = bytes.length;
-
-  while (i < len) {
-    const b0 = bytes[i++];
-    if (b0 <= 0x7f) {
-      parts.push(String.fromCharCode(b0));
-    } else if ((b0 & 0xe0) === 0xc0) {
-      if (i >= len) {
-        throw new Error('Truncated 2-byte UTF-8 sequence.');
-      }
-      const b1 = bytes[i++];
-      if ((b1 & 0xc0) !== 0x80) {
-        throw new Error('Invalid UTF-8 continuation byte.');
-      }
-      const cp = ((b0 & 0x1f) << 6) | (b1 & 0x3f);
-      if (cp < 0x80) {
-        throw new Error('Overlong UTF-8 sequence.');
-      }
-      parts.push(String.fromCharCode(cp));
-    } else if ((b0 & 0xf0) === 0xe0) {
-      if (i + 1 >= len) {
-        throw new Error('Truncated 3-byte UTF-8 sequence.');
-      }
-      const b1 = bytes[i++];
-      const b2 = bytes[i++];
-      if ((b1 & 0xc0) !== 0x80 || (b2 & 0xc0) !== 0x80) {
-        throw new Error('Invalid UTF-8 continuation byte.');
-      }
-      const cp = ((b0 & 0x0f) << 12) | ((b1 & 0x3f) << 6) | (b2 & 0x3f);
-      if (cp < 0x800 || (cp >= 0xd800 && cp <= 0xdfff)) {
-        throw new Error('Invalid 3-byte UTF-8 code point.');
-      }
-      parts.push(String.fromCharCode(cp));
-    } else if ((b0 & 0xf8) === 0xf0) {
-      if (i + 2 >= len) {
-        throw new Error('Truncated 4-byte UTF-8 sequence.');
-      }
-      const b1 = bytes[i++];
-      const b2 = bytes[i++];
-      const b3 = bytes[i++];
-      if (
-        (b1 & 0xc0) !== 0x80 ||
-        (b2 & 0xc0) !== 0x80 ||
-        (b3 & 0xc0) !== 0x80
-      ) {
-        throw new Error('Invalid UTF-8 continuation byte.');
-      }
-      const cp =
-        ((b0 & 0x07) << 18) |
-        ((b1 & 0x3f) << 12) |
-        ((b2 & 0x3f) << 6) |
-        (b3 & 0x3f);
-      if (cp < 0x10000 || cp > 0x10ffff) {
-        throw new Error('Invalid 4-byte UTF-8 code point.');
-      }
-      parts.push(String.fromCodePoint(cp));
-    } else {
-      throw new Error('Invalid UTF-8 leading byte.');
-    }
-  }
-
-  return parts.join('');
+  return utf8Decoder.decode(bytes);
 }
 
 function encodeBase64Url(bytes: Uint8Array): string {
@@ -231,7 +143,7 @@ export function deserializeConfig(raw: string): SimulationConfig {
     parsed = JSON.parse(raw);
   } catch (err) {
     const detail = err instanceof Error ? err.message : String(err);
-    throw new Error(`Invalid configuration JSON: ${detail}`);
+    throw new Error(`Invalid configuration JSON: ${detail}`, { cause: err });
   }
 
   const candidate = parsed as SimulationConfig;

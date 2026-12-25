@@ -49,7 +49,7 @@ export function TopBar({ onBurst, onReset, onClear }: TopBarProps) {
   const redoAvailable = canRedo(history);
 
   return (
-    <header className="h-12 shrink-0 flex items-center justify-between gap-2 border-b border-white/[0.08] bg-[#0c1018]/92 px-3 backdrop-blur-xl shadow-[inset_0_-1px_0_rgba(255,255,255,0.03)] z-30">
+    <header className="h-12 shrink-0 flex items-center justify-between gap-2 border-b border-white/[0.08] bg-[#0c1018]/92 px-3 backdrop-blur-xl shadow-[inset_0_-1px_0_rgba(255,255,255,0.03)] select-none z-30">
       {/* Left: Brand & Mode Switcher */}
       <div className="flex items-center gap-2.5 min-w-0">
         <div className="flex items-center gap-2 shrink-0 pr-1">
@@ -93,7 +93,7 @@ export function TopBar({ onBurst, onReset, onClear }: TopBarProps) {
             </svg>
           </div>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-[14px] font-semibold tracking-tight text-slate-50">FluxLab</span>
+            <h1 className="text-[14px] font-semibold tracking-tight text-slate-50">FluxLab</h1>
             <span className="rounded border border-white/[0.08] bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
               v1.0.0
             </span>
@@ -124,7 +124,7 @@ export function TopBar({ onBurst, onReset, onClear }: TopBarProps) {
                     : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]'
                 }`}
               >
-                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{meta.label}</span>
               </button>
             );
@@ -137,7 +137,7 @@ export function TopBar({ onBurst, onReset, onClear }: TopBarProps) {
           title="Open Preset Gallery (P)"
           className="flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-cyan-400/35 hover:bg-cyan-500/10 hover:text-cyan-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <LayoutGrid className="h-3.5 w-3.5 text-cyan-400" />
+          <LayoutGrid className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
           <span>Presets</span>
         </button>
       </div>
@@ -149,6 +149,8 @@ export function TopBar({ onBurst, onReset, onClear }: TopBarProps) {
           <button
             type="button"
             onClick={() => setPlaying(!isPlaying)}
+            aria-pressed={isPlaying}
+            aria-label={isPlaying ? 'Pause simulation' : 'Play simulation'}
             title={isPlaying ? 'Pause simulation (Space)' : 'Resume simulation (Space)'}
             className={`flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
               isPlaying
@@ -156,7 +158,11 @@ export function TopBar({ onBurst, onReset, onClear }: TopBarProps) {
                 : 'bg-amber-500/15 text-amber-300 hover:bg-amber-500/25'
             }`}
           >
-            {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+            {isPlaying ? (
+              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
             <span className="hidden xl:inline">{isPlaying ? 'Pause' : 'Play'}</span>
           </button>
 
@@ -166,9 +172,12 @@ export function TopBar({ onBurst, onReset, onClear }: TopBarProps) {
             title="Trigger energy burst (B)"
             className="flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-200 hover:bg-cyan-500/15 hover:text-cyan-200 whitespace-nowrap transition-colors cursor-pointer"
           >
-            <Zap className="h-3.5 w-3.5 text-cyan-400" />
+            <Zap className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
             <span>Burst</span>
-            <kbd className="hidden 2xl:inline rounded bg-white/[0.06] px-1 font-mono text-[10px] text-slate-400">
+            <kbd
+              aria-hidden="true"
+              className="hidden 2xl:inline rounded bg-white/[0.06] px-1 font-mono text-[10px] text-slate-400"
+            >
               B
             </kbd>
           </button>
@@ -179,7 +188,7 @@ export function TopBar({ onBurst, onReset, onClear }: TopBarProps) {
             title="Reset field seed (R)"
             className="flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-300 hover:bg-white/[0.07] hover:text-slate-100 whitespace-nowrap transition-colors cursor-pointer"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Reset</span>
           </button>
 
@@ -189,7 +198,7 @@ export function TopBar({ onBurst, onReset, onClear }: TopBarProps) {
             title="Clear simulation field (C)"
             className="flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-300 hover:bg-rose-500/15 hover:text-rose-200 whitespace-nowrap transition-colors cursor-pointer"
           >
-            <Eraser className="h-3.5 w-3.5" />
+            <Eraser className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Clear</span>
           </button>
         </div>
@@ -204,7 +213,7 @@ export function TopBar({ onBurst, onReset, onClear }: TopBarProps) {
             aria-label="Undo"
             className="rounded-md p-1.5 text-slate-300 hover:bg-white/[0.07] hover:text-slate-100 disabled:opacity-35 disabled:hover:bg-transparent transition-colors cursor-pointer disabled:cursor-not-allowed"
           >
-            <Undo2 className="h-3.5 w-3.5" />
+            <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -214,7 +223,7 @@ export function TopBar({ onBurst, onReset, onClear }: TopBarProps) {
             aria-label="Redo"
             className="rounded-md p-1.5 text-slate-300 hover:bg-white/[0.07] hover:text-slate-100 disabled:opacity-35 disabled:hover:bg-transparent transition-colors cursor-pointer disabled:cursor-not-allowed"
           >
-            <Redo2 className="h-3.5 w-3.5" />
+            <Redo2 className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
 
@@ -226,10 +235,11 @@ export function TopBar({ onBurst, onReset, onClear }: TopBarProps) {
           onClick={() => {
             void shareLink();
           }}
+          aria-label="Share simulation link"
           title="Copy shareable URL link"
           className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/[0.08] hover:text-white whitespace-nowrap transition-colors cursor-pointer"
         >
-          <Share2 className="h-3.5 w-3.5 text-slate-300" />
+          <Share2 className="h-3.5 w-3.5 text-slate-300" aria-hidden="true" />
           <span className="hidden xl:inline">Share</span>
         </button>
 
@@ -239,7 +249,7 @@ export function TopBar({ onBurst, onReset, onClear }: TopBarProps) {
           title="Export PNG, WebM Video, or JSON (E)"
           className="flex items-center gap-1.5 rounded-lg border border-cyan-400/35 bg-cyan-500/15 px-2.5 py-1.5 text-xs font-medium text-cyan-100 hover:bg-cyan-500/25 shadow-[0_0_14px_rgba(34,211,238,0.16)] whitespace-nowrap transition-colors cursor-pointer"
         >
-          <Download className="h-3.5 w-3.5 text-cyan-300" />
+          <Download className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
           <span>Export</span>
         </button>
 
@@ -250,7 +260,7 @@ export function TopBar({ onBurst, onReset, onClear }: TopBarProps) {
           aria-label="Keyboard shortcuts"
           className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:bg-white/[0.08] hover:text-slate-100 transition-colors cursor-pointer"
         >
-          <HelpCircle className="h-3.5 w-3.5" />
+          <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
       </div>
     </header>

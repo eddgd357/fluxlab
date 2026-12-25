@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import {
   Eraser,
   LayoutGrid,
@@ -39,24 +40,29 @@ function SliderControl({
   displayValue,
   onChange,
 }: SliderControlProps) {
+  const sliderId = useId();
   return (
-    <label className="block space-y-1.5">
-      <div className="flex items-center justify-between text-[11px]">
-        <span className="text-slate-300 font-medium">{label}</span>
+    <div className="space-y-1">
+      <div className="flex items-center justify-between text-[11px] select-none">
+        <label htmlFor={sliderId} className="text-slate-300 font-medium cursor-pointer">
+          {label}
+        </label>
         <span className="font-mono tabular-nums text-[11px] text-slate-200 bg-white/[0.04] border border-white/[0.06] rounded px-1.5 py-0.5">
           {displayValue}
         </span>
       </div>
       <input
+        id={sliderId}
         type="range"
         min={min}
         max={max}
         step={step}
         value={value}
+        aria-valuetext={displayValue}
         onChange={(e) => onChange(parseFloat(e.target.value))}
         className="fl-slider w-full cursor-pointer"
       />
-    </label>
+    </div>
   );
 }
 
@@ -68,18 +74,26 @@ interface ToggleControlProps {
 }
 
 function ToggleControl({ label, description, checked, onChange }: ToggleControlProps) {
+  const labelId = useId();
+  const descId = useId();
   return (
     <div className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-2">
       <div className="min-w-0">
-        <div className="text-[11px] font-medium text-slate-200">{label}</div>
+        <div id={labelId} className="text-[11px] font-medium text-slate-200">
+          {label}
+        </div>
         {description && (
-          <div className="text-[10px] text-slate-400 truncate">{description}</div>
+          <div id={descId} className="text-[10px] text-slate-400 truncate">
+            {description}
+          </div>
         )}
       </div>
       <button
         type="button"
         role="switch"
         aria-checked={checked}
+        aria-labelledby={labelId}
+        aria-describedby={description ? descId : undefined}
         onClick={() => onChange(!checked)}
         className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors cursor-pointer ${
           checked
@@ -88,6 +102,7 @@ function ToggleControl({ label, description, checked, onChange }: ToggleControlP
         }`}
       >
         <span
+          aria-hidden="true"
           className={`inline-block h-3.5 w-3.5 rounded-full bg-white shadow transition-transform ${
             checked ? 'translate-x-4.5' : 'translate-x-0.5'
           }`}
@@ -123,7 +138,10 @@ export function ControlsSidebar({ onBurst, onReset, onClear }: ControlsSidebarPr
   const modePresets = PRESETS.filter((p) => p.mode === config.mode);
 
   return (
-    <aside className="w-[320px] shrink-0 h-full min-h-0 flex flex-col border-l border-white/[0.08] bg-[#0c1018]/94 backdrop-blur-xl shadow-[inset_1px_0_0_rgba(255,255,255,0.03)] z-20">
+    <aside
+      aria-label="Simulation controls"
+      className="w-[320px] shrink-0 h-full min-h-0 flex flex-col border-l border-white/[0.08] bg-[#0c1018]/94 backdrop-blur-xl shadow-[inset_1px_0_0_rgba(255,255,255,0.03)] z-20"
+    >
       {/* Scrollable Inspector Body */}
       <div className="flex-1 min-h-0 overflow-y-auto px-3.5 py-3 space-y-4">
         {/* Active Preset Card + Quick Switch Pills */}
@@ -134,7 +152,10 @@ export function ControlsSidebar({ onBurst, onReset, onClear }: ControlsSidebarPr
                 <span
                   className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${modeMeta.badgeClass}`}
                 >
-                  <span className={`h-1.5 w-1.5 rounded-full ${modeMeta.dotClass}`} />
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${modeMeta.dotClass}`}
+                    aria-hidden="true"
+                  />
                   {modeMeta.engineLabel}
                 </span>
               </div>
@@ -148,7 +169,7 @@ export function ControlsSidebar({ onBurst, onReset, onClear }: ControlsSidebarPr
               title="Browse all 12 presets"
               className="flex items-center gap-1 rounded-md border border-white/[0.08] bg-white/[0.04] px-2 py-1 text-[10px] font-medium text-slate-300 hover:border-cyan-400/35 hover:text-cyan-200 transition-colors shrink-0 cursor-pointer"
             >
-              <LayoutGrid className="h-3 w-3" />
+              <LayoutGrid className="h-3 w-3" aria-hidden="true" />
               <span>All {PRESETS.length}</span>
             </button>
           </div>
@@ -168,6 +189,7 @@ export function ControlsSidebar({ onBurst, onReset, onClear }: ControlsSidebarPr
                   <button
                     key={preset.id}
                     type="button"
+                    aria-pressed={selected}
                     onClick={() => loadPreset(preset.id)}
                     className={`rounded-md border px-2 py-1 text-[10px] font-medium transition-all cursor-pointer ${
                       selected
@@ -200,6 +222,7 @@ export function ControlsSidebar({ onBurst, onReset, onClear }: ControlsSidebarPr
                 <button
                   key={palette.id}
                   type="button"
+                  aria-pressed={selected}
                   onClick={() => setPalette(palette.id)}
                   title={`${palette.name} — ${palette.description}`}
                   className={`group flex flex-col overflow-hidden rounded-lg border p-1 transition-all cursor-pointer ${
@@ -209,6 +232,7 @@ export function ControlsSidebar({ onBurst, onReset, onClear }: ControlsSidebarPr
                   }`}
                 >
                   <div
+                    aria-hidden="true"
                     className="h-4 w-full rounded-[4px]"
                     style={{ background: paletteToCssGradient(palette) }}
                   />
@@ -228,7 +252,7 @@ export function ControlsSidebar({ onBurst, onReset, onClear }: ControlsSidebarPr
         {/* Time Scale */}
         <section className="space-y-2.5 border-t border-white/[0.07] pt-3">
           <div className="flex items-center gap-1.5">
-            <Sliders className="h-3 w-3 text-slate-400" />
+            <Sliders className="h-3 w-3 text-slate-400" aria-hidden="true" />
             <h3 className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
               Temporal Scale
             </h3>
@@ -263,13 +287,18 @@ export function ControlsSidebar({ onBurst, onReset, onClear }: ControlsSidebarPr
                     {config.fluid.simResolution}×{config.fluid.simResolution}
                   </span>
                 </div>
-                <div className="grid grid-cols-3 gap-1 rounded-lg border border-white/[0.07] bg-[#070a10]/85 p-0.5">
+                <div
+                  role="group"
+                  aria-label="Grid resolution"
+                  className="grid grid-cols-3 gap-1 rounded-lg border border-white/[0.07] bg-[#070a10]/85 p-0.5"
+                >
                   {FLUID_RESOLUTIONS.map((res) => {
                     const active = config.fluid.simResolution === res;
                     return (
                       <button
                         key={res}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => updateFluid({ simResolution: res })}
                         className={`rounded-md py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer ${
                           active
@@ -472,13 +501,18 @@ export function ControlsSidebar({ onBurst, onReset, onClear }: ControlsSidebarPr
                     {config.particles.behavior}
                   </span>
                 </div>
-                <div className="grid grid-cols-4 gap-1 rounded-lg border border-white/[0.07] bg-[#070a10]/85 p-0.5">
+                <div
+                  role="group"
+                  aria-label="Swarm behavior"
+                  className="grid grid-cols-4 gap-1 rounded-lg border border-white/[0.07] bg-[#070a10]/85 p-0.5"
+                >
                   {PARTICLE_BEHAVIORS.map((item) => {
                     const active = config.particles.behavior === item.id;
                     return (
                       <button
                         key={item.id}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => updateParticles({ behavior: item.id })}
                         className={`rounded-md py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                           active
@@ -553,13 +587,13 @@ export function ControlsSidebar({ onBurst, onReset, onClear }: ControlsSidebarPr
       </div>
 
       {/* Sticky Quick Actions Footer */}
-      <div className="shrink-0 border-t border-white/[0.08] bg-[#090d14]/95 px-3.5 py-2.5 space-y-2">
+      <div className="shrink-0 border-t border-white/[0.08] bg-[#090d14]/95 px-3.5 py-2.5 space-y-2 select-none">
         <button
           type="button"
           onClick={onBurst}
           className="flex w-full items-center justify-center gap-2 rounded-lg border border-cyan-400/40 bg-cyan-500/18 px-3 py-2 text-xs font-semibold text-cyan-100 hover:bg-cyan-500/28 shadow-[0_0_18px_rgba(34,211,238,0.18)] transition-all cursor-pointer"
         >
-          <Zap className="h-3.5 w-3.5 text-cyan-300" />
+          <Zap className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
           <span>Trigger Burst</span>
         </button>
 
@@ -569,7 +603,7 @@ export function ControlsSidebar({ onBurst, onReset, onClear }: ControlsSidebarPr
             onClick={onReset}
             className="flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.09] bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/[0.09] transition-colors cursor-pointer"
           >
-            <RotateCcw className="h-3.5 w-3.5 text-slate-300" />
+            <RotateCcw className="h-3.5 w-3.5 text-slate-300" aria-hidden="true" />
             <span>Reset Seed</span>
           </button>
           <button
@@ -577,7 +611,7 @@ export function ControlsSidebar({ onBurst, onReset, onClear }: ControlsSidebarPr
             onClick={onClear}
             className="flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.09] bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-rose-400/35 hover:bg-rose-500/15 hover:text-rose-200 transition-colors cursor-pointer"
           >
-            <Eraser className="h-3.5 w-3.5 text-slate-300" />
+            <Eraser className="h-3.5 w-3.5 text-slate-300" aria-hidden="true" />
             <span>Clear Field</span>
           </button>
         </div>

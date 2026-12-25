@@ -245,11 +245,12 @@ export function SimulationCanvas({ onEngineReady }: SimulationCanvasProps) {
   return (
     <div
       ref={containerRef}
-      className="relative flex-1 min-w-0 h-full overflow-hidden bg-[#06080d]"
+      className="relative flex-1 min-w-0 h-full overflow-hidden bg-[#06080d] select-none"
     >
       {/* Interactive WebGL2 Canvas */}
       <canvas
         ref={canvasRef}
+        aria-label="Interactive GPU physics simulation canvas"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
@@ -291,7 +292,10 @@ export function SimulationCanvas({ onEngineReady }: SimulationCanvasProps) {
       {/* Subtle Top-Left Interaction Hint */}
       {!hasInteracted && !engineError && (
         <div className="pointer-events-none absolute top-3.5 left-3.5 z-10 flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#0c1018]/72 px-3 py-1 text-[11px] text-slate-300 backdrop-blur-md">
-          <span className={`h-1.5 w-1.5 rounded-full ${modeMeta.dotClass} animate-pulse`} />
+          <span
+            aria-hidden="true"
+            className={`h-1.5 w-1.5 rounded-full ${modeMeta.dotClass} motion-safe:animate-pulse`}
+          />
           <span>Drag across canvas to sculpt · Press B for burst</span>
         </div>
       )}
@@ -318,9 +322,12 @@ export function SimulationCanvas({ onEngineReady }: SimulationCanvasProps) {
                   : 'border-transparent text-slate-400 hover:bg-white/[0.06] hover:text-slate-100'
               }`}
             >
-              <Icon className="h-3.5 w-3.5 shrink-0" />
+              <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{tool.label}</span>
-              <span className="hidden sm:inline font-mono text-[9px] opacity-60">
+              <span
+                aria-hidden="true"
+                className="hidden sm:inline font-mono text-[9px] opacity-60"
+              >
                 {tool.keyHint}
               </span>
             </button>
@@ -330,10 +337,12 @@ export function SimulationCanvas({ onEngineReady }: SimulationCanvasProps) {
 
       {/* Bottom-Center / Right-Safe Translucent Telemetry HUD */}
       <div
+        role="group"
         aria-label="Simulation telemetry"
         className="pointer-events-none absolute bottom-3.5 right-3.5 z-20 flex items-center gap-2 rounded-full border border-white/[0.09] bg-[#0c1018]/82 px-3.5 py-1.5 font-mono text-[11px] tabular-nums text-slate-300 shadow-[0_10px_28px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-xl"
       >
         <span
+          aria-hidden="true"
           className={`h-1.5 w-1.5 rounded-full ${
             isPlaying ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-amber-400'
           }`}
@@ -341,26 +350,26 @@ export function SimulationCanvas({ onEngineReady }: SimulationCanvasProps) {
         <span className="text-slate-100 font-medium">
           {Math.round(telemetry.fps)} FPS
         </span>
-        <span className="text-slate-600">·</span>
+        <span className="text-slate-600" aria-hidden="true">·</span>
         <span>{telemetry.frameMs.toFixed(1)} ms</span>
-        <span className="text-slate-600">·</span>
+        <span className="text-slate-600" aria-hidden="true">·</span>
         <span>
           {telemetry.width}×{telemetry.height}
         </span>
-        <span className="text-slate-600">·</span>
+        <span className="text-slate-600" aria-hidden="true">·</span>
         <span className={`font-sans font-semibold ${modeMeta.textClass}`}>
           {modeMeta.label}
         </span>
-        <span className="text-slate-600">·</span>
+        <span className="text-slate-600" aria-hidden="true">·</span>
         <span className="text-slate-200">{telemetry.gridOrCount}</span>
       </div>
 
       {/* WebGL2 Diagnostic Fallback */}
       {engineError && (
         <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#06080d]/92 p-6 backdrop-blur-md">
-          <div className="max-w-md rounded-2xl border border-rose-400/30 bg-[#0c1018] p-6 text-center shadow-2xl space-y-3">
+          <div className="max-w-md rounded-2xl border border-rose-400/30 bg-[#0c1018] p-6 text-center shadow-2xl space-y-3 select-text">
             <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-rose-400/30 bg-rose-500/15 text-rose-300">
-              <AlertTriangle className="h-5 w-5" />
+              <AlertTriangle className="h-5 w-5" aria-hidden="true" />
             </div>
             <h2 className="text-sm font-semibold text-slate-100">
               WebGL2 Engine Unavailable

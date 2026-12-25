@@ -104,8 +104,7 @@ export function paletteToCssGradient(palette: PaletteDefinition): string {
   const scale = maxChannel <= 1.001 ? 255 : 1;
 
   const stops = palette.stops
-    .slice()
-    .sort((a, b) => a.position - b.position)
+    .toSorted((a, b) => a.position - b.position)
     .map((stop) => {
       const r = Math.round(Math.min(255, Math.max(0, stop.color[0] * scale)));
       const g = Math.round(Math.min(255, Math.max(0, stop.color[1] * scale)));

@@ -2,9 +2,14 @@
 
 :root {
   color-scheme: dark;
+  accent-color: #38bdf8;
   --bg-lab: #06080d;
   --bg-panel: #0c1018;
   --bg-surface: #121825;
+  --focus-ring: #7dd3fc;
+  --scrollbar-thumb: #64748b;
+  --scrollbar-track: #0c1018;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 html,
@@ -18,36 +23,245 @@ body,
   font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+::selection {
+  background: rgba(56, 189, 248, 0.32);
+  color: #f8fafc;
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.22);
-  border-radius: 9999px;
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Legacy scrollbar fallback for browsers without standard scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+}
+
+/* Native range slider styling (separate WebKit and Firefox rule blocks) */
 input[type="range"].fl-slider {
+  --fl-slider-track-height: 4px;
+  --fl-slider-thumb-size: 14px;
   -webkit-appearance: none;
   appearance: none;
-  height: 4px;
-  background: rgba(148, 163, 184, 0.22);
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
   border-radius: 9999px;
-  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].fl-slider:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+input[type="range"].fl-slider::-webkit-slider-runnable-track {
+  height: var(--fl-slider-track-height);
+  border: 0;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.26);
 }
 
 input[type="range"].fl-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 12px;
-  height: 12px;
+  box-sizing: border-box;
+  width: var(--fl-slider-thumb-size);
+  height: var(--fl-slider-thumb-size);
+  margin-top: calc((var(--fl-slider-track-height) - var(--fl-slider-thumb-size)) / 2);
   border-radius: 9999px;
   background: #38bdf8;
   border: 2px solid #06080d;
   cursor: pointer;
+  transition: background-color 140ms ease-out;
+}
+
+input[type="range"].fl-slider::-moz-range-track {
+  height: var(--fl-slider-track-height);
+  border: 0;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.26);
+}
+
+input[type="range"].fl-slider::-moz-range-progress {
+  height: var(--fl-slider-track-height);
+  border-radius: 9999px;
+  background: #38bdf8;
+}
+
+input[type="range"].fl-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--fl-slider-thumb-size);
+  height: var(--fl-slider-thumb-size);
+  border-radius: 9999px;
+  background: #38bdf8;
+  border: 2px solid #06080d;
+  cursor: pointer;
+  transition: background-color 140ms ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  input[type="range"].fl-slider::-webkit-slider-thumb {
+    transition: transform 140ms ease-out, background-color 140ms ease-out;
+  }
+
+  input[type="range"].fl-slider:hover::-webkit-slider-thumb {
+    transform: scale(1.12);
+  }
+
+  input[type="range"].fl-slider::-moz-range-thumb {
+    transition: transform 140ms ease-out, background-color 140ms ease-out;
+  }
+
+  input[type="range"].fl-slider:hover::-moz-range-thumb {
+    transform: scale(1.12);
+  }
+}
+
+/* Native top-layer modal dialog & popover toast region */
+@layer components {
+  dialog.mwg-dialog {
+    margin: auto;
+    padding: 0;
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100dvh - 2rem);
+    overflow: hidden;
+    color: inherit;
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog.mwg-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog.mwg-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  dialog.mwg-dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgb(0 0 0 / 0);
+    backdrop-filter: blur(0px);
+    transition-property: background-color, backdrop-filter, display, overlay;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog.mwg-dialog[open]::backdrop {
+    background-color: rgb(2 5 11 / 0.74);
+    backdrop-filter: blur(4px);
+
+    @starting-style {
+      background-color: rgb(0 0 0 / 0);
+      backdrop-filter: blur(0px);
+    }
+  }
+
+  .mwg-toast-region[popover] {
+    inset: auto 1rem 1rem auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+    pointer-events: none;
+    color: inherit;
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  .mwg-toast-region[popover]:popover-open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.mwg-dialog {
+      transform: scale(0.96);
+    }
+
+    dialog.mwg-dialog[open] {
+      transform: scale(1);
+
+      @starting-style {
+        transform: scale(0.96);
+      }
+    }
+
+    .mwg-toast-region[popover] {
+      transform: translateY(6px);
+    }
+
+    .mwg-toast-region[popover]:popover-open {
+      transform: translateY(0);
+
+      @starting-style {
+        transform: translateY(6px);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    dialog.mwg-dialog,
+    dialog.mwg-dialog::backdrop,
+    .mwg-toast-region[popover] {
+      transition-duration: 80ms;
+    }
+  }
 }
